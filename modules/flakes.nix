@@ -10,7 +10,7 @@
 # We provide nix-darwin and home-manager for common usage.
 {
   # change "main" with a commit where bug is present
-  flake-file.inputs.den.url = "github:vic/den/main";
+  flake-file.inputs.den.url = "github:vic/den/5c3b12a1c88498350e20755bad7f64725aeeb690";
 
   # included so we can test HM integrations.
   flake-file.inputs.home-manager = {

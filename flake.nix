@@ -9,7 +9,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-darwin/nix-darwin";
     };
-    den.url = "github:vic/den/main";
+    den.url = "github:vic/den/5c3b12a1c88498350e20755bad7f64725aeeb690";
     flake-aspects.url = "github:vic/flake-aspects";
     flake-file.url = "github:vic/flake-file";
     flake-parts = {

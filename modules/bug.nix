@@ -1,32 +1,25 @@
-{ inputs, lib, ... }:
-let
-  user-conditional =
-    {
-      user,
-      host,
-      ...
-    }:
-    if user.userName == "tux" && !lib.hasSuffix "darwin" host.system then
-      {
-        homeManager.programs.mpv.enable = true;
-      }
-    else
-      { };
-in
+{ den, inputs, ... }:
 {
   den.hosts.x86_64-linux.igloo.users.tux = { };
 
   # Use aspects to create a **minimal** bug reproduction
   den.aspects.tux.includes = [
-    user-conditional
+    (den._.unfree ["steam" "steam-unwrapped"])
+    {
+      homeManager = { pkgs, ... }: {
+        home.packages = [
+          pkgs.steam
+        ];
+      };
+    }
   ];
 
   # rename "it works", evidently it has bugs
   flake.tests."test it works" =
     let
-      expr.mpv-enabled = inputs.self.nixosConfigurations.igloo.config.home-manager.users.tux.programs.mpv.enable;
+      expr.packages-load = inputs.self.nixosConfigurations.igloo.config.home-manager.users.tux.home ? packages;
 
-      expected.mpv-enabled = true;
+      expected.packages-load = true;
     in
     {
       inherit expr expected;

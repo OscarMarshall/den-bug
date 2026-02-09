@@ -22,17 +22,17 @@
     },
     "den": {
       "locked": {
-        "lastModified": 1770400943,
-        "narHash": "sha256-73eh5R6UQOP6B04dxot7Jdxmc/nd3n9fe1XX8vp8l3Q=",
+        "lastModified": 1770569341,
+        "narHash": "sha256-IPUUtbuJpJo4uenHtP0b56NfZNGkmb3EywC/O5dHNPM=",
         "owner": "vic",
         "repo": "den",
-        "rev": "b07ef22d338ef765e4e296fb3223ba3cf4e9ae82",
+        "rev": "5c3b12a1c88498350e20755bad7f64725aeeb690",
         "type": "github"
       },
       "original": {
         "owner": "vic",
-        "ref": "main",
         "repo": "den",
+        "rev": "5c3b12a1c88498350e20755bad7f64725aeeb690",
         "type": "github"
       }
     },
